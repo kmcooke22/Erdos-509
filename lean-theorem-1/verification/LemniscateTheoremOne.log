@@ -1,0 +1,2 @@
+'Lemniscate22.theorem1a_exact_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lemniscate22.theorem1c_exact_product_lt_24' depends on axioms: [propext, Classical.choice, Quot.sound]
