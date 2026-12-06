@@ -1,0 +1,325 @@
+import WitnessEndpoint
+import Lemma22Part0222
+import DenseClockReplay0936
+import DenseClockReplay0948
+import DenseClockReplay0960
+import DenseClockReplay0972
+import DenseClockReplay0996
+import DenseClockReplay1008
+import DenseClockReplay1020
+import DenseClockReplay1032
+import DenseClockReplay1044
+import DenseClockReplay1056
+import DenseClockReplay1080
+import DenseClockReplay1092
+import DenseClockReplay1116
+import DenseClockReplay1128
+import DenseClockReplay1140
+import DenseClockReplay1152
+import DenseClockReplay1164
+import DenseClockReplay1176
+import DenseClockReplay1200
+import DenseClockReplay1212
+import DenseClockReplay1224
+import DenseClockReplay2412
+import DenseClockReplay2424
+import DenseClockReplay2436
+import DenseClockReplay2448
+import LensAreaReplay1665
+import LensAreaReplay1729
+import LensAreaReplay1793
+import LensAreaReplay1857
+import LensAreaReplay1921
+import LensAreaReplay3137
+import TailReplay0128
+import TailReplay0192
+import TailReplay0256
+import TailReplay0448
+import TailReplay0512
+import TailReplay0576
+import TailReplay0768
+import TailReplay0832
+import TailReplay1024
+import TailReplay1088
+import TailReplay1280
+import TailReplay1344
+import TailReplay1536
+import TailReplay1600
+import TailReplay1728
+import TailReplay1792
+
+set_option maxRecDepth 24000
+set_option maxHeartbeats 35000000
+namespace Lemniscate22
+
+private def w0 := EndpointWitness.tail (4141/3460) (118887162584113/62500000000000) (fun _ h ht => soundTailReplay1728 h ht ⟨(4141/3460),(118887162584113/62500000000000)⟩ (by decide +kernel))
+private def w1 := EndpointWitness.lens (209/256) (434054150967291/1000000000000000) (380502587649083/1000000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay0936 ⟨(209/256),(434054150967291/1000000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1665 ⟨(209/256),(380502587649083/1000000000000000)⟩ (by decide +kernel))
+private def w2 := EndpointWitness.tail (4141/3656) (836554808524049/500000000000000) (fun _ h ht => soundTailReplay1536 h ht ⟨(4141/3656),(836554808524049/500000000000000)⟩ (by decide +kernel))
+private def w3 := EndpointWitness.lens (853/1024) (6924504225547/15625000000000) (97455054487553/250000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay0960 ⟨(853/1024),(6924504225547/15625000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1665 ⟨(853/1024),(97455054487553/250000000000000)⟩ (by decide +kernel))
+private def w4 := EndpointWitness.tail (33189/27680) (238824631863131/125000000000000) (fun _ h ht => soundTailReplay1728 h ht ⟨(33189/27680),(238824631863131/125000000000000)⟩ (by decide +kernel))
+private def w5 := EndpointWitness.lens (1675/2048) (8697152205377/20000000000000) (381320418082891/1000000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay0936 ⟨(1675/2048),(8697152205377/20000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1665 ⟨(1675/2048),(381320418082891/1000000000000000)⟩ (by decide +kernel))
+private def w6 := EndpointWitness.tail (33189/29248) (840051554964309/500000000000000) (fun _ h ht => soundTailReplay1536 h ht ⟨(33189/29248),(840051554964309/500000000000000)⟩ (by decide +kernel))
+private def w7 := EndpointWitness.lens (1709/2048) (88794666698963/200000000000000) (97661892179593/250000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay0972 ⟨(1709/2048),(88794666698963/200000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1665 ⟨(1709/2048),(97661892179593/250000000000000)⟩ (by decide +kernel))
+private def w8 := EndpointWitness.tail (4141/3852) (745478783186781/500000000000000) (fun _ h ht => soundTailReplay1280 h ht ⟨(4141/3852),(745478783186781/500000000000000)⟩ (by decide +kernel))
+private def w9 := EndpointWitness.lens (871/1024) (113209642382811/250000000000000) (199902733870221/500000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay0996 ⟨(871/1024),(113209642382811/250000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1729 ⟨(871/1024),(199902733870221/500000000000000)⟩ (by decide +kernel))
+private def w10 := EndpointWitness.tail (4141/4048) (671774937154051/500000000000000) (fun _ h ht => soundTailReplay1024 h ht ⟨(4141/4048),(671774937154051/500000000000000)⟩ (by decide +kernel))
+private def w11 := EndpointWitness.lens (889/1024) (462530050336031/1000000000000000) (12809939468763/31250000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay1032 ⟨(889/1024),(462530050336031/1000000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1729 ⟨(889/1024),(12809939468763/31250000000000)⟩ (by decide +kernel))
+private def w12 := EndpointWitness.tail (11063/10272) (748435970392863/500000000000000) (fun _ h ht => soundTailReplay1344 h ht ⟨(11063/10272),(748435970392863/500000000000000)⟩ (by decide +kernel))
+private def w13 := EndpointWitness.lens (1745/2048) (18145815042461/40000000000000) (100160814283307/250000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay1008 ⟨(1745/2048),(18145815042461/40000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1729 ⟨(1745/2048),(100160814283307/250000000000000)⟩ (by decide +kernel))
+private def w14 := EndpointWitness.tail (1443/1408) (1348620965804521/1000000000000000) (fun _ h ht => soundTailReplay1024 h ht ⟨(1443/1408),(1348620965804521/1000000000000000)⟩ (by decide +kernel))
+private def w15 := EndpointWitness.lens (891/1024) (463608213867351/1000000000000000) (411049745652443/1000000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay1044 ⟨(891/1024),(463608213867351/1000000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1729 ⟨(891/1024),(411049745652443/1000000000000000)⟩ (by decide +kernel))
+private def w16 := EndpointWitness.tail (3325/2768) (479759156033403/250000000000000) (fun _ h ht => soundTailReplay1792 h ht ⟨(3325/2768),(479759156033403/250000000000000)⟩ (by decide +kernel))
+private def w17 := EndpointWitness.lens (839/1024) (27228825588793/62500000000000) (95534768898771/250000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay0936 ⟨(839/1024),(27228825588793/62500000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1665 ⟨(839/1024),(95534768898771/250000000000000)⟩ (by decide +kernel))
+private def w18 := EndpointWitness.tail (16625/14624) (1687125835169149/1000000000000000) (fun _ h ht => soundTailReplay1536 h ht ⟨(16625/14624),(1687125835169149/1000000000000000)⟩ (by decide +kernel))
+private def w19 := EndpointWitness.lens (107/128) (444778540051397/1000000000000000) (391475775135999/1000000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay0972 ⟨(107/128),(444778540051397/1000000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1665 ⟨(107/128),(391475775135999/1000000000000000)⟩ (by decide +kernel))
+private def w20 := EndpointWitness.tail (33311/27680) (1927513472980389/1000000000000000) (fun _ h ht => soundTailReplay1792 h ht ⟨(33311/27680),(1927513472980389/1000000000000000)⟩ (by decide +kernel))
+private def w21 := EndpointWitness.lens (1681/2048) (436464948742341/1000000000000000) (23934910166931/62500000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay0936 ⟨(1681/2048),(436464948742341/1000000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1665 ⟨(1681/2048),(23934910166931/62500000000000)⟩ (by decide +kernel))
+private def w22 := EndpointWitness.tail (33311/29248) (847088957479561/500000000000000) (fun _ h ht => soundTailReplay1536 h ht ⟨(33311/29248),(847088957479561/500000000000000)⟩ (by decide +kernel))
+private def w23 := EndpointWitness.lens (1715/2048) (445583890429177/1000000000000000) (392304839767389/1000000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay0972 ⟨(1715/2048),(445583890429177/1000000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1665 ⟨(1715/2048),(392304839767389/1000000000000000)⟩ (by decide +kernel))
+private def w24 := EndpointWitness.tail (16625/15408) (1502809776512603/1000000000000000) (fun _ h ht => soundTailReplay1344 h ht ⟨(16625/15408),(1502809776512603/1000000000000000)⟩ (by decide +kernel))
+private def w25 := EndpointWitness.lens (437/512) (454452330010937/1000000000000000) (401481933425387/1000000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay1008 ⟨(437/512),(454452330010937/1000000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1729 ⟨(437/512),(401481933425387/1000000000000000)⟩ (by decide +kernel))
+private def w26 := EndpointWitness.tail (16625/16192) (1353711197616797/1000000000000000) (fun _ h ht => soundTailReplay1024 h ht ⟨(16625/16192),(1353711197616797/1000000000000000)⟩ (by decide +kernel))
+private def w27 := EndpointWitness.lens (1785/2048) (464417013244131/1000000000000000) (51487447597837/125000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay1044 ⟨(1785/2048),(464417013244131/1000000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1729 ⟨(1785/2048),(51487447597837/125000000000000)⟩ (by decide +kernel))
+private def w28 := EndpointWitness.tail (33311/30816) (754385583310613/500000000000000) (fun _ h ht => soundTailReplay1344 h ht ⟨(33311/30816),(754385583310613/500000000000000)⟩ (by decide +kernel))
+private def w29 := EndpointWitness.lens (1751/2048) (227629715854631/500000000000000) (100580374817239/250000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay1008 ⟨(1751/2048),(227629715854631/500000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1729 ⟨(1751/2048),(100580374817239/250000000000000)⟩ (by decide +kernel))
+private def w30 := EndpointWitness.tail (33311/32384) (271764128397619/200000000000000) (fun _ h ht => soundTailReplay1088 h ht ⟨(33311/32384),(271764128397619/200000000000000)⟩ (by decide +kernel))
+private def w31 := EndpointWitness.lens (447/512) (116306491118759/250000000000000) (51593792349941/125000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay1044 ⟨(447/512),(116306491118759/250000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1729 ⟨(447/512),(51593792349941/125000000000000)⟩ (by decide +kernel))
+private def w32 := EndpointWitness.tail (4141/4244) (1222413936638409/1000000000000000) (fun _ h ht => soundTailReplay0768 h ht ⟨(4141/4244),(1222413936638409/1000000000000000)⟩ (by decide +kernel))
+private def w33 := EndpointWitness.lens (1817/2048) (59131715358117/125000000000000) (421022468647477/1000000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay1080 ⟨(1817/2048),(59131715358117/125000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1793 ⟨(1817/2048),(421022468647477/1000000000000000)⟩ (by decide +kernel))
+private def w34 := EndpointWitness.tail (4141/4440) (1121516704633063/1000000000000000) (fun _ h ht => soundTailReplay0448 h ht ⟨(4141/4440),(1121516704633063/1000000000000000)⟩ (by decide +kernel))
+private def w35 := EndpointWitness.lens (1857/2048) (48387453333827/100000000000000) (43257892755203/100000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay1116 ⟨(1857/2048),(48387453333827/100000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1857 ⟨(1857/2048),(43257892755203/100000000000000)⟩ (by decide +kernel))
+private def w36 := EndpointWitness.tail (33189/33952) (245362869588543/200000000000000) (fun _ h ht => soundTailReplay0768 h ht ⟨(33189/33952),(245362869588543/200000000000000)⟩ (by decide +kernel))
+private def w37 := EndpointWitness.lens (455/512) (118466078718461/250000000000000) (105470810947809/250000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay1080 ⟨(455/512),(118466078718461/250000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1793 ⟨(455/512),(105470810947809/250000000000000)⟩ (by decide +kernel))
+private def w38 := EndpointWitness.tail (299/320) (281343845940429/250000000000000) (fun _ h ht => soundTailReplay0448 h ht ⟨(299/320),(281343845940429/250000000000000)⟩ (by decide +kernel))
+private def w39 := EndpointWitness.lens (465/512) (484687230969297/1000000000000000) (27090792492569/62500000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay1116 ⟨(465/512),(484687230969297/1000000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1857 ⟨(465/512),(27090792492569/62500000000000)⟩ (by decide +kernel))
+private def w40 := EndpointWitness.tail (4141/4636) (1036469777217389/1000000000000000) (fun _ h ht => soundTailReplay0128 h ht ⟨(4141/4636),(1036469777217389/1000000000000000)⟩ (by decide +kernel))
+private def w41 := EndpointWitness.lens (1899/2048) (247633511888823/500000000000000) (55612877520717/125000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay1152 ⟨(1899/2048),(247633511888823/500000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1857 ⟨(1899/2048),(55612877520717/125000000000000)⟩ (by decide +kernel))
+private def w42 := EndpointWitness.lens (3157/2048) (856748668712829/1000000000000000) (192708184634887/200000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay2412 ⟨(3157/2048),(856748668712829/1000000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay3137 ⟨(3157/2048),(192708184634887/200000000000000)⟩ (by decide +kernel))
+private def w43 := EndpointWitness.lens (971/1024) (506964271255391/1000000000000000) (228865242465331/500000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay1200 ⟨(971/1024),(506964271255391/1000000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1921 ⟨(971/1024),(228865242465331/500000000000000)⟩ (by decide +kernel))
+private def w44 := EndpointWitness.tail (33189/37088) (259971207764869/250000000000000) (fun _ h ht => soundTailReplay0128 h ht ⟨(33189/37088),(259971207764869/250000000000000)⟩ (by decide +kernel))
+private def w45 := EndpointWitness.lens (951/1024) (496081998876753/1000000000000000) (222895482106241/500000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay1164 ⟨(951/1024),(496081998876753/1000000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1857 ⟨(951/1024),(222895482106241/500000000000000)⟩ (by decide +kernel))
+private def w46 := EndpointWitness.lens (1581/1024) (107286274272547/125000000000000) (19330342218461/20000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay2412 ⟨(1581/1024),(107286274272547/125000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay3137 ⟨(1581/1024),(19330342218461/20000000000000)⟩ (by decide +kernel))
+private def w47 := EndpointWitness.lens (973/1024) (508054147658727/1000000000000000) (22946742879427/50000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay1200 ⟨(973/1024),(508054147658727/1000000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1921 ⟨(973/1024),(22946742879427/50000000000000)⟩ (by decide +kernel))
+private def w48 := EndpointWitness.tail (16625/16976) (1231230599723857/1000000000000000) (fun _ h ht => soundTailReplay0768 h ht ⟨(16625/16976),(1231230599723857/1000000000000000)⟩ (by decide +kernel))
+private def w49 := EndpointWitness.lens (1823/2048) (474675062686359/1000000000000000) (422744974458723/1000000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay1080 ⟨(1823/2048),(474675062686359/1000000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1793 ⟨(1823/2048),(422744974458723/1000000000000000)⟩ (by decide +kernel))
+private def w50 := EndpointWitness.tail (3325/3552) (70577958688943/62500000000000) (fun _ h ht => soundTailReplay0512 h ht ⟨(3325/3552),(70577958688943/62500000000000)⟩ (by decide +kernel))
+private def w51 := EndpointWitness.lens (1863/2048) (485500088999427/1000000000000000) (13572732075497/31250000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay1116 ⟨(1863/2048),(485500088999427/1000000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1857 ⟨(1863/2048),(13572732075497/31250000000000)⟩ (by decide +kernel))
+private def w52 := EndpointWitness.tail (33311/33952) (617831374501969/500000000000000) (fun _ h ht => soundTailReplay0768 h ht ⟨(33311/33952),(617831374501969/500000000000000)⟩ (by decide +kernel))
+private def w53 := EndpointWitness.lens (1827/2048) (118939075680341/250000000000000) (423895439977887/1000000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay1080 ⟨(1827/2048),(118939075680341/250000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1793 ⟨(1827/2048),(423895439977887/1000000000000000)⟩ (by decide +kernel))
+private def w54 := EndpointWitness.tail (33311/35520) (113313261609491/100000000000000) (fun _ h ht => soundTailReplay0512 h ht ⟨(33311/35520),(113313261609491/100000000000000)⟩ (by decide +kernel))
+private def w55 := EndpointWitness.lens (1867/2048) (48658414981801/100000000000000) (27218456674577/62500000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay1128 ⟨(1867/2048),(48658414981801/100000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1857 ⟨(1867/2048),(27218456674577/62500000000000)⟩ (by decide +kernel))
+private def w56 := EndpointWitness.tail (875/976) (65206946070507/62500000000000) (fun _ h ht => soundTailReplay0192 h ht ⟨(875/976),(65206946070507/62500000000000)⟩ (by decide +kernel))
+private def w57 := EndpointWitness.lens (1905/2048) (496897139297913/1000000000000000) (27917496547167/62500000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay1164 ⟨(1905/2048),(496897139297913/1000000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1857 ⟨(1905/2048),(27917496547167/62500000000000)⟩ (by decide +kernel))
+private def w58 := EndpointWitness.lens (99/64) (172028291755877/200000000000000) (970103245858277/1000000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay2424 ⟨(99/64),(172028291755877/200000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay3137 ⟨(99/64),(970103245858277/1000000000000000)⟩ (by decide +kernel))
+private def w59 := EndpointWitness.lens (1949/2048) (101774350787491/200000000000000) (28739962491803/62500000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay1212 ⟨(1949/2048),(101774350787491/200000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1921 ⟨(1949/2048),(28739962491803/62500000000000)⟩ (by decide +kernel))
+private def w60 := EndpointWitness.tail (33311/37088) (209349746499629/200000000000000) (fun _ h ht => soundTailReplay0192 h ht ⟨(33311/37088),(209349746499629/200000000000000)⟩ (by decide +kernel))
+private def w61 := EndpointWitness.lens (1909/2048) (31124015685943/62500000000000) (223933434905319/500000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay1164 ⟨(1909/2048),(31124015685943/62500000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1857 ⟨(1909/2048),(223933434905319/500000000000000)⟩ (by decide +kernel))
+private def w62 := EndpointWitness.lens (3173/2048) (861685378797351/1000000000000000) (973104030016397/1000000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay2424 ⟨(3173/2048),(861685378797351/1000000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay3137 ⟨(3173/2048),(973104030016397/1000000000000000)⟩ (by decide +kernel))
+private def w63 := EndpointWitness.lens (1953/2048) (101992432327059/200000000000000) (461047146097689/1000000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay1212 ⟨(1953/2048),(101992432327059/200000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1921 ⟨(1953/2048),(461047146097689/1000000000000000)⟩ (by decide +kernel))
+private def w64 := EndpointWitness.tail (8343/6920) (968013883059233/500000000000000) (fun _ h ht => soundTailReplay1792 h ht ⟨(8343/6920),(968013883059233/500000000000000)⟩ (by decide +kernel))
+private def w65 := EndpointWitness.lens (421/512) (437268828553771/1000000000000000) (47972360225299/125000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay0948 ⟨(421/512),(437268828553771/1000000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1665 ⟨(421/512),(47972360225299/125000000000000)⟩ (by decide +kernel))
+private def w66 := EndpointWitness.tail (8343/7312) (850629735999353/500000000000000) (fun _ h ht => soundTailReplay1600 h ht ⟨(8343/7312),(850629735999353/500000000000000)⟩ (by decide +kernel))
+private def w67 := EndpointWitness.lens (859/1024) (89277876990603/200000000000000) (196567382591993/500000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay0972 ⟨(859/1024),(89277876990603/200000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1665 ⟨(859/1024),(196567382591993/500000000000000)⟩ (by decide +kernel))
+private def w68 := EndpointWitness.tail (33433/29248) (854185314750471/500000000000000) (fun _ h ht => soundTailReplay1600 h ht ⟨(33433/29248),(854185314750471/500000000000000)⟩ (by decide +kernel))
+private def w69 := EndpointWitness.lens (1687/2048) (438072849175363/1000000000000000) (24037502218031/62500000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay0948 ⟨(1687/2048),(438072849175363/1000000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1665 ⟨(1687/2048),(24037502218031/62500000000000)⟩ (by decide +kernel))
+private def w70 := EndpointWitness.tail (927/856) (378689051136953/250000000000000) (fun _ h ht => soundTailReplay1344 h ht ⟨(927/856),(378689051136953/250000000000000)⟩ (by decide +kernel))
+private def w71 := EndpointWitness.lens (877/1024) (228033340743369/500000000000000) (10079048933087/25000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay1008 ⟨(877/1024),(228033340743369/500000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1729 ⟨(877/1024),(10079048933087/25000000000000)⟩ (by decide +kernel))
+private def w72 := EndpointWitness.tail (8343/8096) (340987342858563/250000000000000) (fun _ h ht => soundTailReplay1088 h ht ⟨(8343/8096),(340987342858563/250000000000000)⟩ (by decide +kernel))
+private def w73 := EndpointWitness.lens (1791/2048) (466035067896039/1000000000000000) (82720404491519/200000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay1044 ⟨(1791/2048),(466035067896039/1000000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1729 ⟨(1791/2048),(82720404491519/200000000000000)⟩ (by decide +kernel))
+private def w74 := EndpointWitness.tail (33433/30816) (1520764984099221/1000000000000000) (fun _ h ht => soundTailReplay1344 h ht ⟨(33433/30816),(1520764984099221/1000000000000000)⟩ (by decide +kernel))
+private def w75 := EndpointWitness.lens (1757/2048) (456874079674061/1000000000000000) (202001655128019/500000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay1020 ⟨(1757/2048),(456874079674061/1000000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1729 ⟨(1757/2048),(202001655128019/500000000000000)⟩ (by decide +kernel))
+private def w76 := EndpointWitness.tail (33433/32384) (171137182343101/125000000000000) (fun _ h ht => soundTailReplay1088 h ht ⟨(33433/32384),(171137182343101/125000000000000)⟩ (by decide +kernel))
+private def w77 := EndpointWitness.lens (897/1024) (93368864768717/200000000000000) (207227317259739/500000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay1056 ⟨(897/1024),(93368864768717/200000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1793 ⟨(897/1024),(207227317259739/500000000000000)⟩ (by decide +kernel))
+private def w78 := EndpointWitness.tail (16747/14624) (1715511511193907/1000000000000000) (fun _ h ht => soundTailReplay1600 h ht ⟨(16747/14624),(1715511511193907/1000000000000000)⟩ (by decide +kernel))
+private def w79 := EndpointWitness.lens (845/1024) (43887701092793/100000000000000) (385422026235021/1000000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay0948 ⟨(845/1024),(43887701092793/100000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1665 ⟨(845/1024),(385422026235021/1000000000000000)⟩ (by decide +kernel))
+private def w80 := EndpointWitness.tail (33555/29248) (430670560330711/250000000000000) (fun _ h ht => soundTailReplay1600 h ht ⟨(33555/29248),(430670560330711/250000000000000)⟩ (by decide +kernel))
+private def w81 := EndpointWitness.lens (1693/2048) (439681314132713/1000000000000000) (386244856554693/1000000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay0948 ⟨(1693/2048),(439681314132713/1000000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1665 ⟨(1693/2048),(386244856554693/1000000000000000)⟩ (by decide +kernel))
+private def w82 := EndpointWitness.tail (16747/15408) (47712424982951/31250000000000) (fun _ h ht => soundTailReplay1344 h ht ⟨(16747/15408),(47712424982951/31250000000000)⟩ (by decide +kernel))
+private def w83 := EndpointWitness.lens (55/64) (28605101662649/62500000000000) (404845560741277/1000000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay1020 ⟨(55/64),(28605101662649/62500000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1729 ⟨(55/64),(404845560741277/1000000000000000)⟩ (by decide +kernel))
+private def w84 := EndpointWitness.tail (16747/16192) (1374264976984043/1000000000000000) (fun _ h ht => soundTailReplay1088 h ht ⟨(16747/16192),(1374264976984043/1000000000000000)⟩ (by decide +kernel))
+private def w85 := EndpointWitness.lens (1797/2048) (467653732654597/1000000000000000) (415308177755713/1000000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay1056 ⟨(1797/2048),(467653732654597/1000000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1793 ⟨(1797/2048),(415308177755713/1000000000000000)⟩ (by decide +kernel))
+private def w86 := EndpointWitness.tail (11185/10272) (1532854145166011/1000000000000000) (fun _ h ht => soundTailReplay1344 h ht ⟨(11185/10272),(1532854145166011/1000000000000000)⟩ (by decide +kernel))
+private def w87 := EndpointWitness.lens (1763/2048) (458489322603321/1000000000000000) (405688711461441/1000000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay1020 ⟨(1763/2048),(458489322603321/1000000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1729 ⟨(1763/2048),(405688711461441/1000000000000000)⟩ (by decide +kernel))
+private def w88 := EndpointWitness.tail (33555/32384) (172431499936501/125000000000000) (fun _ h ht => soundTailReplay1088 h ht ⟨(33555/32384),(172431499936501/125000000000000)⟩ (by decide +kernel))
+private def w89 := EndpointWitness.lens (1801/2048) (93746636554691/200000000000000) (416447688701/1000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay1056 ⟨(1801/2048),(93746636554691/200000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1793 ⟨(1801/2048),(416447688701/1000000000000)⟩ (by decide +kernel))
+private def w90 := EndpointWitness.tail (8343/8488) (1240110853010327/1000000000000000) (fun _ h ht => soundTailReplay0768 h ht ⟨(8343/8488),(1240110853010327/1000000000000000)⟩ (by decide +kernel))
+private def w91 := EndpointWitness.lens (915/1024) (47656741540491/100000000000000) (212379705647509/500000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay1092 ⟨(915/1024),(47656741540491/100000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1793 ⟨(915/1024),(212379705647509/500000000000000)⟩ (by decide +kernel))
+private def w92 := EndpointWitness.tail (2781/2960) (1137031260812067/1000000000000000) (fun _ h ht => soundTailReplay0512 h ht ⟨(2781/2960),(1137031260812067/1000000000000000)⟩ (by decide +kernel))
+private def w93 := EndpointWitness.lens (935/1024) (487397383467993/1000000000000000) (87274476935653/200000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay1128 ⟨(935/1024),(487397383467993/1000000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1857 ⟨(935/1024),(87274476935653/200000000000000)⟩ (by decide +kernel))
+private def w94 := EndpointWitness.tail (33433/33952) (1244574969176399/1000000000000000) (fun _ h ht => soundTailReplay0832 h ht ⟨(33433/33952),(1244574969176399/1000000000000000)⟩ (by decide +kernel))
+private def w95 := EndpointWitness.lens (1833/2048) (59672335629079/125000000000000) (425624347665313/1000000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay1092 ⟨(1833/2048),(59672335629079/125000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1793 ⟨(1833/2048),(425624347665313/1000000000000000)⟩ (by decide +kernel))
+private def w96 := EndpointWitness.tail (33433/35520) (1140943319167147/1000000000000000) (fun _ h ht => soundTailReplay0512 h ht ⟨(33433/35520),(1140943319167147/1000000000000000)⟩ (by decide +kernel))
+private def w97 := EndpointWitness.lens (1873/2048) (488210778679981/1000000000000000) (437250466678951/1000000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay1128 ⟨(1873/2048),(488210778679981/1000000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1857 ⟨(1873/2048),(437250466678951/1000000000000000)⟩ (by decide +kernel))
+private def w98 := EndpointWitness.tail (8343/9272) (1050197654366581/1000000000000000) (fun _ h ht => soundTailReplay0192 h ht ⟨(8343/9272),(1050197654366581/1000000000000000)⟩ (by decide +kernel))
+private def w99 := EndpointWitness.lens (239/256) (99759955706287/200000000000000) (448758280870557/1000000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay1176 ⟨(239/256),(99759955706287/200000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1857 ⟨(239/256),(448758280870557/1000000000000000)⟩ (by decide +kernel))
+private def w100 := EndpointWitness.lens (1589/1024) (863230393384501/1000000000000000) (976116104507173/1000000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay2424 ⟨(1589/1024),(863230393384501/1000000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay3137 ⟨(1589/1024),(976116104507173/1000000000000000)⟩ (by decide +kernel))
+private def w101 := EndpointWitness.lens (489/512) (127695041843867/250000000000000) (461954227361413/1000000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay1212 ⟨(489/512),(127695041843867/250000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1921 ⟨(489/512),(461954227361413/1000000000000000)⟩ (by decide +kernel))
+private def w102 := EndpointWitness.tail (33433/37088) (131707242506623/125000000000000) (fun _ h ht => soundTailReplay0192 h ht ⟨(33433/37088),(131707242506623/125000000000000)⟩ (by decide +kernel))
+private def w103 := EndpointWitness.lens (479/512) (31242962980183/62500000000000) (44994845788839/100000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay1176 ⟨(479/512),(31242962980183/62500000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1857 ⟨(479/512),(44994845788839/100000000000000)⟩ (by decide +kernel))
+private def w104 := EndpointWitness.lens (3183/2048) (432388253199787/500000000000000) (122392442362963/125000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay2436 ⟨(3183/2048),(432388253199787/500000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay3137 ⟨(3183/2048),(122392442362963/125000000000000)⟩ (by decide +kernel))
+private def w105 := EndpointWitness.lens (245/256) (255935554505903/500000000000000) (9263307413713/20000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay1224 ⟨(245/256),(255935554505903/500000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1921 ⟨(245/256),(9263307413713/20000000000000)⟩ (by decide +kernel))
+private def w106 := EndpointWitness.tail (16747/16976) (312263788785569/250000000000000) (fun _ h ht => soundTailReplay0832 h ht ⟨(16747/16976),(312263788785569/250000000000000)⟩ (by decide +kernel))
+private def w107 := EndpointWitness.lens (459/512) (478190111947771/1000000000000000) (85298050393143/200000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay1092 ⟨(459/512),(478190111947771/1000000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1793 ⟨(459/512),(85298050393143/200000000000000)⟩ (by decide +kernel))
+private def w108 := EndpointWitness.tail (16747/17760) (572434418655489/500000000000000) (fun _ h ht => soundTailReplay0512 h ht ⟨(16747/17760),(572434418655489/500000000000000)⟩ (by decide +kernel))
+private def w109 := EndpointWitness.lens (1877/2048) (489295557552959/1000000000000000) (6850356403287/15625000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay1140 ⟨(1877/2048),(489295557552959/1000000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1857 ⟨(1877/2048),(6850356403287/15625000000000)⟩ (by decide +kernel))
+private def w110 := EndpointWitness.tail (33555/33952) (313387867188893/250000000000000) (fun _ h ht => soundTailReplay0832 h ht ⟨(33555/33952),(313387867188893/250000000000000)⟩ (by decide +kernel))
+private def w111 := EndpointWitness.lens (1839/2048) (95800339298813/200000000000000) (42735712708159/100000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay1092 ⟨(1839/2048),(95800339298813/200000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1793 ⟨(1839/2048),(42735712708159/100000000000000)⟩ (by decide +kernel))
+private def w112 := EndpointWitness.tail (2237/2368) (574403930776587/500000000000000) (fun _ h ht => soundTailReplay0576 h ht ⟨(2237/2368),(574403930776587/500000000000000)⟩ (by decide +kernel))
+private def w113 := EndpointWitness.lens (235/256) (490109331104903/1000000000000000) (439303246398921/1000000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay1140 ⟨(235/256),(490109331104903/1000000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1857 ⟨(235/256),(439303246398921/1000000000000000)⟩ (by decide +kernel))
+private def w114 := EndpointWitness.tail (16747/18544) (528564813499943/500000000000000) (fun _ h ht => soundTailReplay0256 h ht ⟨(16747/18544),(528564813499943/500000000000000)⟩ (by decide +kernel))
+private def w115 := EndpointWitness.lens (1919/2048) (500703324317187/1000000000000000) (450842316401697/1000000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay1176 ⟨(1919/2048),(500703324317187/1000000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1857 ⟨(1919/2048),(450842316401697/1000000000000000)⟩ (by decide +kernel))
+private def w116 := EndpointWitness.lens (797/512) (86632372171787/100000000000000) (98217440330789/100000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay2436 ⟨(797/512),(86632372171787/100000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay3137 ⟨(797/512),(98217440330789/100000000000000)⟩ (by decide +kernel))
+private def w117 := EndpointWitness.lens (1963/2048) (512689516199977/1000000000000000) (464075008639141/1000000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay1224 ⟨(1963/2048),(512689516199977/1000000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1921 ⟨(1963/2048),(464075008639141/1000000000000000)⟩ (by decide +kernel))
+private def w118 := EndpointWitness.tail (33555/37088) (16572074262081/15625000000000) (fun _ h ht => soundTailReplay0256 h ht ⟨(33555/37088),(16572074262081/15625000000000)⟩ (by decide +kernel))
+private def w119 := EndpointWitness.lens (961/1024) (50151940829553/100000000000000) (11293430725939/25000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay1176 ⟨(961/1024),(50151940829553/100000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1921 ⟨(961/1024),(11293430725939/25000000000000)⟩ (by decide +kernel))
+private def w120 := EndpointWitness.lens (3193/2048) (433936021615679/500000000000000) (98522076835533/100000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay2448 ⟨(3193/2048),(433936021615679/500000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay3137 ⟨(3193/2048),(98522076835533/100000000000000)⟩ (by decide +kernel))
+private def w121 := EndpointWitness.lens (983/1024) (513508096047191/1000000000000000) (58123218471069/125000000000000) (by decide +kernel) (by decide +kernel)
+  (soundDenseClockReplay1224 ⟨(983/1024),(513508096047191/1000000000000000)⟩ (by decide +kernel))
+  (soundLensAreaReplay1921 ⟨(983/1024),(58123218471069/125000000000000)⟩ (by decide +kernel))
+
+private def witnesses : Replay (EndpointWitness × EndpointWitness) := .splitT (.splitM (.splitT (.splitM (.splitT (.splitM (.leaf (w0, w1)) (.leaf (w2, w3))) (.splitM (.leaf (w4, w5)) (.leaf (w6, w7)))) (.splitT (.splitM (.leaf (w8, w9)) (.leaf (w10, w11))) (.splitM (.leaf (w12, w13)) (.leaf (w14, w15))))) (.splitM (.splitT (.splitM (.leaf (w16, w17)) (.leaf (w18, w19))) (.splitM (.leaf (w20, w21)) (.leaf (w22, w23)))) (.splitT (.splitM (.leaf (w24, w25)) (.leaf (w26, w27))) (.splitM (.leaf (w28, w29)) (.leaf (w30, w31)))))) (.splitT (.splitM (.splitT (.splitM (.leaf (w32, w33)) (.leaf (w34, w35))) (.splitM (.leaf (w36, w37)) (.leaf (w38, w39)))) (.splitT (.splitM (.leaf (w40, w41)) (.leaf (w42, w43))) (.splitM (.leaf (w44, w45)) (.leaf (w46, w47))))) (.splitM (.splitT (.splitM (.leaf (w48, w49)) (.leaf (w50, w51))) (.splitM (.leaf (w52, w53)) (.leaf (w54, w55)))) (.splitT (.splitM (.leaf (w56, w57)) (.leaf (w58, w59))) (.splitM (.leaf (w60, w61)) (.leaf (w62, w63))))))) (.splitM (.splitT (.splitM (.splitT (.splitM (.leaf (w64, w65)) (.leaf (w66, w67))) (.leaf (w68, w69))) (.splitT (.splitM (.leaf (w70, w71)) (.leaf (w72, w73))) (.splitM (.leaf (w74, w75)) (.leaf (w76, w77))))) (.splitM (.splitT (.leaf (w78, w79)) (.leaf (w80, w81))) (.splitT (.splitM (.leaf (w82, w83)) (.leaf (w84, w85))) (.splitM (.leaf (w86, w87)) (.leaf (w88, w89)))))) (.splitT (.splitM (.splitT (.splitM (.leaf (w90, w91)) (.leaf (w92, w93))) (.splitM (.leaf (w94, w95)) (.leaf (w96, w97)))) (.splitT (.splitM (.leaf (w98, w99)) (.leaf (w100, w101))) (.splitM (.leaf (w102, w103)) (.leaf (w104, w105))))) (.splitM (.splitT (.splitM (.leaf (w106, w107)) (.leaf (w108, w109))) (.splitM (.leaf (w110, w111)) (.leaf (w112, w113)))) (.splitT (.splitM (.leaf (w114, w115)) (.leaf (w116, w117))) (.splitM (.leaf (w118, w119)) (.leaf (w120, w121)))))))
+
+private theorem verified_witnesses : tree_Lemma22Part0222.checkWitness ⟨(4141/12800),(2101/6400),(51/200),(151/400)⟩ witnesses = true := by decide +kernel
+
+theorem verified_timearea_Lemma22Part0222 {Y : ℝ → ℝ} (h : LensClockBounds Y (angularClock (Real.pi/2))) :
+    tree_Lemma22Part0222.AllLeaves (TimeAreaData Y) ⟨(4141/12800),(2101/6400),(51/200),(151/400)⟩ :=
+  Replay.witness_sound h tree_Lemma22Part0222 _ witnesses verified_witnesses
+
+end Lemniscate22
+#print axioms Lemniscate22.verified_timearea_Lemma22Part0222

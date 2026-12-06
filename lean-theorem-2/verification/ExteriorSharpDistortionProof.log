@@ -1,0 +1,1 @@
+'Lemniscate22.exterior_sharp_distortion_verified' depends on axioms: [propext, Classical.choice, Quot.sound]

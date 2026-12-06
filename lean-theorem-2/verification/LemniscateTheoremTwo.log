@@ -1,0 +1,3 @@
+'Lemniscate22.proposition15_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lemniscate22.theorem2a_exact_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lemniscate22.theorem2b_exact_22' depends on axioms: [propext, Classical.choice, Quot.sound]
