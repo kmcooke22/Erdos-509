@@ -1,0 +1,11 @@
+import LemniscateTheoremOne
+import LemniscateCompactTransfer
+import LemniscateTheoremTwo
+import Proposition15Final
+#print axioms Lemniscate22.theorem1a_exact_product
+#print axioms Lemniscate22.theorem1b_exact_product
+#print axioms Lemniscate22.theorem1c_exact_product_lt_24
+#print axioms Lemniscate22.theorem2a_exact_22
+#print axioms Lemniscate22.theorem2b_exact_22
+#print axioms Lemniscate22.proposition15_angular
+#print axioms Lemniscate22.proposition15_verified
