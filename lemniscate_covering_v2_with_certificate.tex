@@ -1,0 +1,358 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=1.1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\K}{\mathcal{K}}
+\DeclareMathOperator{\cp}{cap}
+\DeclareMathOperator{\area}{area}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\artanh}{artanh}
+\newcommand{\ph}{\hat p}
+
+\title[Covering polynomial lemniscates by discs of total radius at most $2.2$]{Covering polynomial lemniscates\\ by discs of total radius at most $2.2$}
+\author{Kevin Cooke}
+\thanks{The arguments in this paper were greatly assisted by AI including both GPT 6.2 and Opus 5.5.}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Erd\H{o}s Problem \#509 asks whether every lemniscate $\{|P|\le 1\}$ of a positive-degree monic polynomial $P$ can be covered by discs whose radii sum to at most $2$. Pommerenke's classical general bound is $2.59$ (1960). We improve it in two steps. First, replacing the bound perimeter $\ge 4\cdot$circumradius in Pommerenke's Green-function coarea argument with Favard's sharp area--perimeter--circumradius inequality gives $\prod_{m\ge1}\bigl(\frac{2m+1}{2m-1}\bigr)^{1/(2m)}<2.4$, with a proof checkable entirely by hand. Second, we split the Green evolution at its last merger. An energy estimate bounds the capacity of each side, each side's area grows on its own clock, and a Laurent-coefficient estimate bounds the circumradius of the merged level in terms of its area. Induction on the number of components then gives $2.2$, with a final two-parameter comparison verified in exact rational arithmetic.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For a compact $K\subset\C$ let $H(K)$ be the infimum of $r_1+\dots+r_N$ over finite covers of $K$ by closed discs of radii $r_i$.
+Erd\H{o}s Problem~\#509 \cite{Bl}, in the setting of the polynomial level-set problems of Erd\H{o}s, Herzog and Piranian \cite[\S7]{EHP}, asks whether $H(K)\le2$ for every unit lemniscate $K=\{|P|\le1\}$ of a positive-degree monic polynomial $P$.
+The constant $2$ cannot be lowered. If $T_n$ is the degree-$n$ Chebyshev polynomial and $r_n=2^{1-1/n}$, then $T_n(z/r_n)$ is monic and its unit lemniscate contains $[-r_n,r_n]$. By monotonicity of $H$ and Lemma~\ref{lem:min}, the covering cost is at least $r_n$, which tends to $2$. No continuity of $H$ under Hausdorff limits is needed.
+Cartan's lemma gives $2e$. Pommerenke proved the bound $2$ for connected lemniscates \cite[Theorem~3]{Po59}\cite[proof of Theorem~10(b), pp.~106--107]{Po61} and the general bound $2.59$ \cite[Satz~3, p.~149]{Po60}.
+
+\begin{theorem}\label{thm:24}
+Let
+\[
+T^*=\sum_{m\ge1}\frac1{2m}\log\frac{2m+1}{2m-1},\qquad e^{T^*}=\prod_{m\ge1}\Bigl(\frac{2m+1}{2m-1}\Bigr)^{1/(2m)}.
+\]
+\begin{enumerate}
+\item[(a)] For every monic polynomial $P$ of positive degree, the lemniscate $\{|P|\le1\}$ is covered by finitely many closed discs whose radii sum to at most $e^{T^*}$.
+\item[(b)] Every compact $E\subset\C$ satisfies $H(E)\le e^{T^*}\cp(E)$.
+\item[(c)] $e^{T^*}<2.4$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}\label{thm:22}
+\leavevmode
+\begin{enumerate}
+\item[(a)] For every monic polynomial $P$ of positive degree, the lemniscate $\{|P|\le1\}$ is covered by finitely many closed discs whose radii sum to at most $2.2$.
+\item[(b)] Every compact $E\subset\C$ satisfies $H(E)\le 2.2\,\cp(E)$.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:22} is stronger, but its last step (Proposition~\ref{prop:cert}) is a finite comparison carried out by a short program in exact rational arithmetic. The proof of Theorem~\ref{thm:24} uses no computation, and its lens clock is the main ingredient of Theorem~\ref{thm:22}.
+
+\subsection*{Method}
+Let $g$ be the Green function of $K$ and $E_t=\{g\le t\}$, which has capacity $e^t$. Coarea bounds the growth rate of the area of $E_t$ below by its squared boundary length, P\'olya's inequality bounds the area above by $\pi e^{2t}$, and the circumscribed discs of the components of $E_t$ cover $K$. Pommerenke \cite[S\"atze~2--3]{Po60} combines these with perimeter $\ge 4\cdot$circumradius and obtains $\pi\sqrt e/2\approx 2.5898$. For Theorem~\ref{thm:24} we replace that bound by Favard's sharp area--perimeter--circumradius inequality, applied to all components at once through Jensen's inequality (Lemma~\ref{lem:lens}), and follow the area through every level (Lemma~\ref{lem:clock}).
+
+For Theorem~\ref{thm:22} we take a counterexample with the fewest components and look at the last height $t$ at which $E_t$ becomes connected. Just below it, $K$ splits into two sides carrying equilibrium mass $M$ and $1-M$. A signed-energy estimate shows that their capacities are at most $e^{-t(1-M)/M}$ and $e^{-tM/(1-M)}$ (Lemma~\ref{lem:cap}), so the induction hypothesis bounds their covering costs; on the other hand, each side's area grows on its own clock, at rates $1/M$ and $1/(1-M)$. This forces a large area at height $t$, and a Laurent-coefficient estimate (Lemma~\ref{lem:rad}) converts large area into a small circumradius for the connected set $E_t$, which must still exceed the covering cost. The resulting inequalities in $(t,M)$ are incompatible at $2.2$.
+
+\section{Preliminaries}
+
+Let $\K$ be the class of finite unions of pairwise disjoint closed Jordan domains with analytic boundaries. Fix $K\in\K$ with $\cp(K)=1$, let $\mu$ be its equilibrium measure and $g(z)=\int\log|z-w|\,d\mu(w)$, which is the Green function of $\C\setminus K$ with pole at $\infty$ and vanishes on $K$ \cite[Ch.~4--5]{Ra}. Put $E_t=\{g\le t\}$ for $t\ge0$; then $g-t$ is the Green function of $E_t$, so $\cp(E_t)=e^t$. By reflection across the analytic curves $\partial K$ and the Hopf lemma, $\nabla g\ne0$ near $\partial K$; there are no critical points near $\infty$, and the critical points of the nonconstant harmonic function $g$ are isolated. So $g$ has finitely many critical values in $(0,\infty)$; every other $t>0$ is \emph{regular}. Write $A(t)$ for the area of $E_t$ and $L(t)$ for the length of $\{g=t\}$.
+
+\medskip\noindent\textbf{(F1) Level sets.} For regular $t$, $E_t\in\K$, and each of its components contains a component of $K$. It has no holes: on a bounded component of $\C\setminus E_t$, $g$ would exceed $t$ inside and equal $t$ on the boundary, against the maximum principle. The number of components is constant between consecutive critical values.
+
+\medskip\noindent\textbf{(F2) Flux and coarea.} Since $\Delta g=2\pi\mu$, the flux of $g$ through a Jordan curve in $\{g>0\}$ is $2\pi$ times the $\mu$-mass it encloses; through all of $\{g=t\}$ it is $2\pi$. $A$ is nondecreasing and absolutely continuous, and at regular $t$ Cauchy--Schwarz on any union $\Gamma$ of components of $\{g=t\}$ enclosing mass $M$ gives
+\[
+\operatorname{length}(\Gamma)^2\le \int_{\Gamma}|\nabla g|\,d\ell\int_{\Gamma}\frac{d\ell}{|\nabla g|}=2\pi M\,\frac{d}{dt}\area(\text{region bounded by }\Gamma).
+\]
+
+\noindent\textbf{(F3) P\'olya.} Every compact $E$ satisfies $\area(E)\le\pi\cp(E)^2$ \cite[\S5.3]{Ra}. Hence $A(t)\le\pi e^{2t}$.
+
+\begin{lemma}[Minimal covers]\label{lem:min}
+If $K$ has finitely many components, $H(K)$ is attained by a finite cover. If $K$ is connected, $H(K)=\rad K$, the radius of the smallest disc containing $K$.
+\end{lemma}
+\begin{proof}
+Two closed discs that meet lie in one closed disc whose radius is at most the sum of theirs. Merging until the discs are disjoint does not raise the cost, and then each component lies in one disc. So $H(K)$ is the minimum, over the finitely many partitions of the components, of the sum of the groups' circumradii.
+\end{proof}
+
+\begin{lemma}[Reduction to $\K$]\label{lem:red}
+Let $B>0$ and suppose $H(K)\le B\cp(K)$ for every $K\in\K$. Then every lemniscate $\{|P|\le 1\}$ of a monic polynomial of positive degree is covered by finitely many closed discs whose radii sum to at most $B$, and every compact $E$ satisfies $H(E)\le B\cp(E)$.
+\end{lemma}
+\begin{proof}
+Let $n=\deg P$. The function $\frac1n\log|P|$ has finitely many critical values, so for all small regular $\varepsilon>0$ the set $\{|P|\le e^{n\varepsilon}\}$ lies in $\K$ (as in (F1)) and has capacity $e^\varepsilon$. Hence $H(\{|P|\le1\})\le Be^{\varepsilon}$ for all such $\varepsilon$, and Lemma~\ref{lem:min} gives a finite cover of cost at most $B$. Now let $E$ be compact. If $E$ is finite, $H(E)=0$. Otherwise let $t_n$ be the monic Chebyshev polynomials of $E$ and $M_n=\max_E|t_n|>0$, so that $M_n^{1/n}\to\cp(E)$ (Fekete--Szeg\H{o}; \cite[\S5.5]{Ra}). $E$ lies in $\{|t_n|\le M_n\}$, which is $M_n^{1/n}$ times the lemniscate of the monic polynomial $t_n(M_n^{1/n}z)/M_n$. Since $H$ scales linearly, $H(E)\le BM_n^{1/n}$ for every $n$; let $n\to\infty$.
+\end{proof}
+
+\subsection*{Convex sets}
+For a nonempty compact convex $Q\subset\R^2$ let $a(Q)$, $p(Q)$ and $R(Q)$ be its area, perimeter and circumradius. We extend the perimeter to a segment as twice its length (the limit for parallel convex neighbourhoods), and to a point as zero.
+
+\medskip\noindent\textbf{(G1)} $4R(Q)\le p(Q)\le 2\pi R(Q)$. The upper bound is monotonicity of perimeter. For the lower bound, the circumcircle touches $Q$ at two antipodal points, giving $p\ge 4R$, or at three points spanning a triangle with no obtuse angle, whose perimeter is $2R(\sin\alpha+\sin\beta+\sin\gamma)\ge 4R$.
+
+\medskip\noindent\textbf{(G2)} The convex hull of a closed curve has perimeter at most the curve's length.
+
+\subsection*{Lenses}
+For $0<\theta\le\pi/2$ put
+\begin{equation}\label{eq:lens}
+p(\theta)=\frac{4\theta}{\sin\theta},\qquad y(\theta)=\frac{2(\theta-\sin\theta\cos\theta)}{\sin^2\theta}.
+\end{equation}
+These are the perimeter and area of the symmetric lens with circumradius $1$ bounded by two arcs of radius $1/\sin\theta$. Both increase strictly: $p$ from $4$ to $2\pi$, $y$ from $0$ to $\pi$. Set $p(0)=4$ and $y(0)=0$ by continuity, the segment endpoint; $\theta=\pi/2$ gives the unit disc. Define $f$ on $[4,\infty)$ by $f(p(\theta))=y(\theta)$ on $[4,2\pi]$ and $f=\pi$ beyond $2\pi$.
+
+\begin{theorem}[Favard \cite{Fa}; see also {\cite[pp.~88--89]{BF}}]\label{thm:favard}
+Every nonempty compact convex $Q$ with $R(Q)>0$ satisfies $a(Q)\le R(Q)^2f\bigl(p(Q)/R(Q)\bigr)$. For convex bodies with nonempty interior, equality holds precisely for symmetric lenses, including the disc. For a segment both sides are zero. For a singleton the unnormalized bound is $0\le0$; the quotient $p(Q)/R(Q)$ is not used.
+\end{theorem}
+
+Favard's form is $8\varphi a\le p(p-4R\cos\varphi)$ with $p\sin\varphi=4R\varphi$; substituting $p=R\,p(\varphi)$ gives the statement above.
+
+\begin{lemma}[The envelope]\label{lem:env}
+$f$ is nondecreasing and concave on $[4,\infty)$. At $x=p(\theta)$ with $0<\theta<\pi/2$,
+\[
+f'(x)=\frac1{\sin\theta},\qquad 2f(x)-xf'(x)=-4\cot\theta\le 0.
+\]
+The inverse of its restriction to $[4,2\pi]$, $\ph:[0,\pi]\to[4,2\pi]$, is increasing with $\ph'(y(\theta))=\sin\theta$.
+\end{lemma}
+\begin{proof}
+Differentiation gives $y'(\theta)=4(\sin\theta-\theta\cos\theta)/\sin^3\theta$ and $p'(\theta)=4(\sin\theta-\theta\cos\theta)/\sin^2\theta$, both positive. Their ratio $1/\sin\theta$ decreases in $x$, and at $x=2\pi$ the slope drops from $1$ to $0$, so $f$ is concave. Finally $2y(\theta)-p(\theta)/\sin\theta=-4\cot\theta$.
+\end{proof}
+
+\section{The lens clock and the bound \texorpdfstring{$2.4$}{2.4}}
+
+\begin{lemma}[Lens envelope]\label{lem:lens}
+Let a finite union of disjoint closed Jordan domains have total area $a$ and total boundary length $L$, and let the circumradii of its components sum to at least $R>0$. If $a<\pi R^2$, then $L\ge R\,\ph(a/R^2)$.
+\end{lemma}
+\begin{proof}
+Divide all lengths by $R$; write $r_j$ and $\ell_j$ for the normalized circumradii and boundary lengths of the components $D_j$, $S=\sum r_j\ge1$, $\ell=\sum\ell_j$ and $y=a/R^2$. Let $x_j=p(\conv D_j)/r_j$, which lies in $[4,2\pi]$ by (G1) and is at most $\ell_j/r_j$ by (G2); in particular $\ell\ge4S$. Theorem~\ref{thm:favard}, the monotonicity of $f$, $r_j\le S$ and Jensen's inequality for the concave $f$ with weights $r_j/S$ give
+\[
+y\le\sum_j r_j^2f(x_j)\le\sum_j r_j^2 f\Bigl(\frac{\ell_j}{r_j}\Bigr)\le S^2\sum_j\frac{r_j}{S}\,f\Bigl(\frac{\ell_j}{r_j}\Bigr)\le S^2f\Bigl(\frac{\ell}{S}\Bigr).
+\]
+If $\ell\ge 2\pi$ we are done, because $\ph\le 2\pi$. Otherwise $\ell/\sigma\in[4,2\pi)$ for $\sigma\in[1,S]$, and by Lemma~\ref{lem:env} the derivative of $\sigma^2f(\ell/\sigma)$ is $\sigma(2f-xf')\le0$. So $y\le f(\ell)$, and applying $\ph$ gives the claim.
+\end{proof}
+
+Define the clock and the normalized area envelope
+\begin{equation}\label{eq:clock}
+\Psi(y)=\int_0^y\frac{2\pi\,dv}{\ph(v)^2}\ (0\le y\le\pi),\qquad T^*=\Psi(\pi),\qquad
+Y(u)=\begin{cases}\Psi^{-1}(u)/\pi,&0\le u\le T^*,\\ e^{2(u-T^*)},&u\ge T^*.\end{cases}
+\end{equation}
+By Lemma~\ref{lem:env}, the substitution $y=y(\theta)$ and the expansion $\theta\cot\theta=1-2\sum_{k\ge1}\zeta(2k)(\theta/\pi)^{2k}$ for $|\theta|<\pi$,
+\begin{equation}\label{eq:series}
+\Psi(y(\theta))=\frac\pi2\int_0^{\theta}\frac{1-u\cot u}{u^2}\,du=\sum_{k\ge1}\frac{\zeta(2k)}{2k-1}\Bigl(\frac\theta\pi\Bigr)^{2k-1}\qquad(0\le\theta\le\pi/2).
+\end{equation}
+
+\begin{lemma}[Clock on a union of branches]\label{lem:clock}
+Let $K_S$ be a union of components of $K$ with $\mu(K_S)=M>0$, and suppose that for $0<t<T$ no component of $E_t$ meets both $K_S$ and $K\setminus K_S$. Let $E^S_t$ be the union of the components of $E_t$ meeting $K_S$. If $0<R\le H(K_S)$, then
+\[
+\area(E^S_t)\ge\pi R^2\,Y(t/M)\qquad(0\le t<T).
+\]
+\end{lemma}
+\begin{proof}
+Let $a(t)=\area(E^S_t)$. On a bounded band of levels below $T$, membership in a branch meeting $K_S$ is consistent as the levels increase, because no component meets both sides. On positive levels the critical points of $g$ are isolated, and the coarea formula applied to the portion of the band in these branches, with weight $1/|\nabla g|$ off the critical set, writes each area increment as an integral of the coarea density. The critical set and individual positive levels have area zero. Thus $a$ is absolutely continuous up to every level below $T$, also from $0$ by continuity from above at $K_S$. The circumscribed discs of the components of $E^S_t$ cover $K_S$, so their radii sum to at least $R$, and by (F2) the flux of $g$ through $\partial E^S_t$ is $2\pi M$. At regular $t$ with $a<\pi R^2$, (F2) and Lemma~\ref{lem:lens} give $a'\ge R^2\ph(a/R^2)^2/(2\pi M)$, that is, $\frac{d}{dt}\Psi(a/R^2)\ge1/M$. Since $a(0)\ge0$ and $a$ is absolutely continuous, $\Psi(a(t)/R^2)\ge t/M$ until $a$ reaches $\pi R^2$, which is the first case of $Y$. Afterwards, the isoperimetric inequality on each component and $(\sum L_j)^2\ge\sum L_j^2$ give $\operatorname{length}(\partial E^S_t)^2\ge4\pi a$, hence $a'\ge 2a/M$, which is the second case.
+\end{proof}
+
+\begin{lemma}[The constant]\label{lem:const}
+The constant $T^*=\Psi(\pi)$ equals
+\[
+T^*=\frac\pi2\int_0^{\pi/2}\frac{1-\theta\cot\theta}{\theta^2}\,d\theta=\sum_{k\ge1}\frac{\zeta(2k)}{2^{2k-1}(2k-1)}=\sum_{m\ge1}\frac1{2m}\log\frac{2m+1}{2m-1},
+\]
+and $T^*<\log2.4$.
+\end{lemma}
+\begin{proof}
+The first two forms are \eqref{eq:series} at $\theta=\pi/2$. Writing $\zeta(2k)$ as a sum over $m$ and summing $\artanh x=x+x^3/3+x^5/5+\cdots$ at $x=1/(2m)$ gives the third form.
+
+For the bound, use $\zeta(2)=\pi^2/6$, $\zeta(4)=\pi^4/90$, $\zeta(6)=\pi^6/945$, $\zeta(8)=\pi^8/9450$ and $\pi<3.1416$. The first four terms of the $\zeta$-series are then less than $0.822471$, $0.045098$, $0.006359$ and $0.001121$, with total less than $0.875049$. For $k\ge5$, $\zeta(2k)\le\zeta(10)\le1+2^{-10}+\int_2^\infty x^{-10}\,dx<1.0012$ and $1/(2k-1)\le1/9$, so the remaining terms sum to less than $1.0012\cdot\frac19\cdot\frac43\cdot2^{-9}<0.00029$. Hence $T^*<0.875339$. On the other side,
+\[
+\log2.4=2\artanh\tfrac13+2\artanh\tfrac1{11}>2\Bigl(\tfrac13+\tfrac1{81}+\tfrac1{1215}+\tfrac1{15309}\Bigr)+2\Bigl(\tfrac1{11}+\tfrac1{3993}\Bigr)>0.875453.\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:24}]
+Let $K\in\K$ with $\cp(K)=1$. Lemma~\ref{lem:clock} with $K_S=K$, $M=1$, $T=\infty$ and $R=H(K)$ gives $A(T^*)\ge\pi H(K)^2Y(T^*)=\pi H(K)^2$, and (F3) gives $A(T^*)\le\pi e^{2T^*}$. So $H(K)\le e^{T^*}\cp(K)$ for every $K\in\K$, and Lemma~\ref{lem:red} gives (a) and (b). Part (c) is Lemma~\ref{lem:const}.
+\end{proof}
+
+\section{The last merger}
+
+\begin{lemma}[Capacity of the two sides]\label{lem:cap}
+Let $K=K_1\cup K_2$, where $K_1,K_2$ are nonempty unions of components of $K$, and suppose that for $0<s<t$ no component of $E_s$ meets both. If $M=\mu(K_1)$, then
+\[
+\cp(K_1)\le e^{-t(1-M)/M},\qquad \cp(K_2)\le e^{-tM/(1-M)}.
+\]
+\end{lemma}
+\begin{proof}
+Let $\nu$ be the equilibrium measure of $K_1$ and $\eta=\nu-\mu$, a signed measure of total mass zero. The potential $\int\log|z-w|\,d\mu(w)=g$ vanishes on $K\supset\operatorname{supp}\nu$, so the logarithmic energy of $\eta$ is
+\[
+I(\eta)=I(\nu)+2\int g\,d\nu+I(\mu)=-\log\cp(K_1).
+\]
+In this application the potentials of $\mu$ and $\nu$ are continuous, constant on their respective filled domains, and harmonic and smooth up to the analytic boundary from the exterior. These facts follow from their descriptions by the corresponding Green functions. In particular the self-energies and mutual energy are finite. The mass-zero difference $U^\eta(z)=\int\log|z-w|\,d\eta(w)$ satisfies $U^\eta=O(|z|^{-1})$ and $\nabla U^\eta=O(|z|^{-2})$ at infinity, and its gradient is bounded locally on each side of the boundary curves. Apply Green's first identity on the pieces of a large disc cut by those curves. The internal boundary terms sum to $-\int U^\eta\,d(\Delta U^\eta)=-2\pi\int U^\eta\,d\eta$, by continuity of the potential and the normal-derivative jump formula. The external circle term tends to zero by the decay just noted. Hence
+\[
+I(\eta)=\frac1{2\pi}\int_{\C}|\nabla U^\eta|^2\,dA .
+\]
+Restrict the integral to $\{0<g<t\}$ and use coarea. A component $\Gamma$ of $\{g=s\}$ enclosing $\mu$-mass $m$ and $\nu$-mass $\sigma$ carries flux $2\pi(\sigma-m)$ of $U^\eta$ and flux $2\pi m$ of $g$, so Cauchy--Schwarz gives
+\[
+\int_\Gamma\frac{|\nabla U^\eta|^2}{|\nabla g|}\,d\ell\ \ge\ \frac{\bigl(\int_\Gamma|\nabla U^\eta|\,d\ell\bigr)^2}{\int_\Gamma|\nabla g|\,d\ell}\ \ge\ 2\pi\frac{(\sigma-m)^2}{m}.
+\]
+At height $s<t$ the components meeting $K_1$ carry $\mu$-masses summing to $M$ and $\nu$-masses summing to $1$; those meeting $K_2$ carry $\mu$-masses summing to $1-M$ and no $\nu$-mass. By Cauchy--Schwarz within each side, the energy per unit height is at least
+\[
+\frac{(1-M)^2}{M}+(1-M)=\frac{1-M}{M}.
+\]
+Integrating over $0<s<t$ gives $-\log\cp(K_1)\ge t(1-M)/M$. Interchanging the sides gives the second bound.
+\end{proof}
+
+Now let $E$ be a full continuum (connected, with connected complement, not a point) of capacity $1$, and let
+\[
+F(w)=w+b_0+\sum_{n\ge1}b_nw^{-n}\qquad(|w|>1)
+\]
+map the exterior of the unit disc conformally onto $\widehat\C\setminus E$. The area theorem \cite[Ch.~1]{UF} gives
+\begin{equation}\label{eq:area}
+d:=1-\frac{\area(E)}{\pi}=\sum_{n\ge1}n|b_n|^2.
+\end{equation}
+For $s>1$ let $E(s)$ be the compact set bounded by the analytic curve $F(\{|w|=s\})$.
+
+\begin{lemma}[Logarithmic disc]\label{lem:logdisc}
+For $0<q<1$ and real $\varphi$,
+\[
+\Bigl|-\log(1-qe^{i\varphi})+\tfrac12\log(1-q^2)\Bigr|\le\artanh q,
+\]
+with the principal branch of the logarithm.
+\end{lemma}
+\begin{proof}
+Put $A=\artanh q$ and write $(1-qe^{i\varphi})/\sqrt{1-q^2}=e^{u+iv}$ with $|v|<\pi/2$. As $\varphi$ varies, the left side traces the circle with center $\cosh A$ and radius $\sinh A$, which gives $\cosh u=\cosh A\cos v$. Since $\tanh x\le x$ and $-\log\cos v\ge v^2/2$,
+\[
+\log\cosh\sqrt{u^2+v^2}\le\log\cosh u+\tfrac{v^2}2\le\log\cosh A,
+\]
+where the first inequality comes from integrating $\tanh x$ from $|u|$ to $\sqrt{u^2+v^2}$. Thus $u^2+v^2\le A^2$.
+\end{proof}
+
+\begin{lemma}[Balanced Laurent bound]\label{lem:laurent}
+For $s>1$ and $q=s^{-2}$, $\rad E(s)\le s+\sqrt{d\,\artanh q}$.
+\end{lemma}
+\begin{proof}
+Let $z_0$ and $\rho$ be the center and radius of the smallest disc containing $E(s)$. Its center lies in the convex hull of the contact points, so there are $\zeta_j=F(se^{i\theta_j})$ with $|\zeta_j-z_0|=\rho$ and weights $\lambda_j\ge0$, $\sum\lambda_j=1$, such that the unit vectors $n_j=(\zeta_j-z_0)/\rho$ satisfy $\sum\lambda_jn_j=0$. Hence
+\[
+\rho=\sum_j\lambda_j\overline{n_j}(\zeta_j-z_0)=\operatorname{Re}\sum_j\lambda_j\overline{n_j}\,F(se^{i\theta_j}).
+\]
+The term $se^{i\theta_j}$ contributes at most $s$, and $b_0$ contributes $0$. With $h_n=\sum_j\lambda_j\overline{n_j}e^{-in\theta_j}$, Cauchy--Schwarz and \eqref{eq:area} bound the rest by
+\[
+\Bigl|\sum_{n\ge1}b_ns^{-n}h_n\Bigr|\le\sqrt d\,\Bigl(\sum_{n\ge1}\frac{q^n|h_n|^2}{n}\Bigr)^{1/2},\qquad
+\sum_{n\ge1}\frac{q^n|h_n|^2}{n}=\sum_{i,j}\lambda_i\lambda_j\overline{n_i}n_j\bigl[-\log\bigl(1-qe^{-i(\theta_i-\theta_j)}\bigr)\bigr].
+\]
+Since $\sum_{i,j}\lambda_i\lambda_j\overline{n_i}n_j=|\sum\lambda_jn_j|^2=0$, we may add $\frac12\log(1-q^2)$ inside each bracket. Lemma~\ref{lem:logdisc} then bounds the sum by $\artanh q$.
+\end{proof}
+
+\begin{lemma}[Radius of a continuum]\label{lem:rad}
+Let $E$ be a full continuum of capacity $c$ and $d=1-\area(E)/(\pi c^2)$. For $0<q<1$,
+\[
+\rad E\le c\bigl(2-\sqrt q+\sqrt{d\,\artanh q}\bigr).
+\]
+In particular $\rad E\le 2c$, and with $q=3/4$, $\rad E\le c\bigl(2-\frac{\sqrt3}2+\sqrt{\frac d2\log7}\bigr)$.
+\end{lemma}
+\begin{proof}
+Scale to $c=1$. Define $\gamma_{mn}$ by $\log\frac{F(w)-F(z)}{w-z}=-\sum_{m,n\ge1}\gamma_{mn}w^{-m}z^{-n}$. The matrix $(\sqrt{mn}\,\gamma_{mn})$ has operator norm at most $1$ (the Grunsky inequalities \cite[Ch.~3]{UF}). Letting $z\to w$ and putting $v_n=w^{-n}/\sqrt n$ gives $|\log F'(w)|\le\sum|v_n|^2=-\log(1-|w|^{-2})$, so $|F'(w)|\ge1-|w|^{-2}$.
+
+Let $s=q^{-1/2}$. To bound the distance from $E$ to the boundary of $E(s)$, take a rectifiable path joining them and fix $1<r<s$. The path intersects $F(\{|w|=r\})$, because this Jordan curve surrounds $E$. Between its last such crossing before it first reaches $F(\{|w|=s\})$ and that first arrival, the inverse $F^{-1}$ stays in $r\le |w|\le s$. The derivative bound and total variation of $|w|$ give length at least $\int_r^s(1-v^{-2})\,dv$ on that portion. Letting $r\downarrow1$ gives a lower bound of
+\[
+D_s=\int_1^s(1-r^{-2})\,dr=s-2+s^{-1}.
+\]
+So $E(s)$ contains the open $D_s$-neighbourhood of $E$. A disc containing that neighbourhood has radius at least $\rad E+D_s$: take a point of $E$ farthest from its center and move outward by less than $D_s$. Hence $\rad E+D_s\le\rad E(s)$, and Lemma~\ref{lem:laurent} gives $\rad E\le 2-s^{-1}+\sqrt{d\artanh q}$. Letting $q\to0$ gives $\rad E\le2$; finally $\artanh\frac34=\frac12\log7$.
+\end{proof}
+
+By Lemma~\ref{lem:min}, Lemma~\ref{lem:rad} recovers Pommerenke's bound $H(E)\le2\cp(E)$ for continua.
+
+\section{Proof of Theorem~\texorpdfstring{\ref{thm:22}}{2}}
+
+For $0<M\le\frac12$ and $t>0$ put
+\[
+a=e^{-t(1-M)/M},\qquad b=e^{-tM/(1-M)},\qquad
+Q_B(t,M)=B^2\min_{1-b\le x\le a}\Bigl[Y\bigl(\tfrac tM\bigr)x^2+Y\bigl(\tfrac t{1-M}\bigr)(1-x)^2\Bigr],
+\]
+the minimum being $+\infty$ if $a+b\le1$.
+
+\begin{proposition}[Necessary conditions]\label{prop:nec}
+Let $B\ge2$, and suppose some $K\in\K$ satisfies $H(K)>B\cp(K)$. Then there are $t>0$ and $0<M\le\frac12$ with
+\begin{equation}\label{eq:nec}
+a+b>1,\qquad 2e^t>B,\qquad Q_B(t,M)\le e^{2t},\qquad B<e^t\Bigl(2-\frac{\sqrt3}2+\sqrt{\tfrac12\log7\,\bigl(1-e^{-2t}Q_B(t,M)\bigr)}\Bigr).
+\end{equation}
+These force $\log(B/2)<t<\log2$.
+\end{proposition}
+\begin{proof}
+Choose such a $K$ with the fewest components, normalize $\cp(K)=1$, and let $C=H(K)>B$. If $K$ is connected, Lemmas~\ref{lem:min} and~\ref{lem:rad} give $C\le2\le B$; so $K$ has at least two components.
+
+Let $t=\inf\{s:E_s\text{ is connected}\}$. Then $t>0$, and $E_t=\bigcap_{s>t}E_s$ is a full continuum: a nested intersection of continua, whose complement is an increasing union of connected sets containing $\infty$. Since connectivity changes only at critical values, there is a regular $s_0<t$ with no critical value in $(s_0,t)$; the components of $E_{s_0}$, of which there are at least two, persist through $(s_0,t)$. Split them into two nonempty groups and let $K_1,K_2$ be the parts of $K$ inside each group, labelled so that $M=\mu(K_1)\le\frac12$. No component of $E_s$ with $0<s<t$ meets both.
+
+Each $K_i$ has fewer components than $K$, so $H(K_i)\le B\cp(K_i)$, and Lemma~\ref{lem:cap} gives $H(K_1)\le Ba$, $H(K_2)\le Bb$. Since $H(K_1)+H(K_2)\ge C>B$, the interval $[1-H(K_2)/B,\,H(K_1)/B]\cap[1-b,a]$ contains some $x$, and so $a+b>1$, $0<Bx\le H(K_1)$ and $0<B(1-x)\le H(K_2)$. Apply Lemma~\ref{lem:clock} on the two sides with $R=Bx$ and $R=B(1-x)$, respectively, and $T=t$. For $s<t$ sufficiently close to $t$, the two branches exhaust $E_s$ and do not overlap. The sets $E_s$ increase to $\{g<t\}$ as $s\uparrow t$, and the positive level $\{g=t\}$ has area zero. Adding the two area bounds and letting $s\uparrow t$ therefore gives
+\[
+\area(E_t)\ge\pi B^2\Bigl[x^2Y\bigl(\tfrac tM\bigr)+(1-x)^2Y\bigl(\tfrac t{1-M}\bigr)\Bigr]\ge\pi Q_B(t,M).
+\]
+By (F3), $Q_B\le e^{2t}$. Since $K\subset E_t$, Lemma~\ref{lem:min} gives $B<C\le\rad E_t$, and Lemma~\ref{lem:rad} with $c=e^t$ and $d\le1-e^{-2t}Q_B$ gives the last inequality in \eqref{eq:nec} and $B<2e^t$.
+
+Finally $(-\log a)(-\log b)=t^2$. On $a+b=1$ the product $(-\log a)(-\log b)$ is largest at $a=b=\frac12$: for $0<x<\frac12$ the derivative of $(-\log x)(-\log(1-x))$ has the sign of $-x\log x+(1-x)\log(1-x)>0$, by strict concavity of this function and its zeros at $0$ and $\frac12$. Decreasing $a$ or $b$ increases the product, so $a+b>1$ forces $t<\log2$.
+\end{proof}
+
+\begin{proposition}[Rational comparison]\label{prop:cert}
+For $B=11/5$, no pair $(t,M)$ satisfies \eqref{eq:nec}.
+\end{proposition}
+\begin{proof}
+The certificate companion provides the exact rational comparison and a separate Lean replay. Neither uses a floating-point sign decision.
+
+\emph{Domain.} Rationally, $2e^{9/100}<B$ and $e^{7/10}>2$, so $t\in[\frac9{100},\frac7{10}]$. If $M\le\frac1{100}$, then $1-b\ge tM$, since $-\log(1-tM)\le tM/(1-tM)\le tM/(1-M)$; and $a/M$ increases with $M$ for $M<t$ and decreases with $t$, so $a\le 100e^{-(9/100)\cdot99}M<\frac9{100}M\le tM$, using $e^{-891/100}<\frac9{10000}$. Then $a+b<1$. It remains to treat the rectangle $[\frac9{100},\frac7{10}]\times[\frac1{100},\frac12]$.
+
+\emph{Enclosures.} Machin's formula bounds $\pi$, and the positive $\artanh$ series with geometric tails bounds
+$\tfrac12\log7=3\artanh\!\bigl(\frac13\bigr)-\artanh\!\bigl(\frac{1}{15}\bigr)$.
+The certificate uses rational Taylor bounds for exponentials and alternating sine bounds for the lens areas. In the independent Python replay the outward-rounded values use the grid $10^{-15}\mathbb Z$.
+For a lens sample $\theta_j\le\pi/2$, an upper bound on $\Psi(y(\theta_j))$ and a lower bound on $y(\theta_j)/\pi$ give a lower bound on $Y(u)$ whenever $u$ reaches the upper clock bound.
+For $u\ge\widehat T$ one may also use $e^{2(u-\widehat T)}$, where the replay certifies the rational upper bound
+\[
+T^*\le\widehat T=\frac{875316672772849}{10^{15}}<0.8753167 .
+\]
+This is a separate calculation from the hand bound in Lemma~\ref{lem:const}. For example, for each $1\le k\le14$, bound $\zeta(2k)$ above by the sum through $60$ plus $(121/2)^{1-2k}/(2k-1)$: by convexity the tail is bounded by the integral from $60.5$. Round each such upper bound up to the grid, denoting the result by $Z_k$. In \eqref{eq:series} at $\theta/\pi=1/2$, the remaining terms after $k=14$ sum to at most $Z_{14}2^{-29}/(29(1-1/4))$. The resulting rounded sum is $\widehat T$.
+In the Lean companion the endpoint $\theta=\pi/2$ is bounded above by the rational $1570796326794897/10^{15}$ and monotonicity transfers the rational polynomial enclosure checked at that endpoint. The definitions, witnesses and soundness arguments are in \texttt{DenseClockCheck.lean}, \texttt{DenseClockReplay0000.lean}, \texttt{ClockSaturation.lean}, and \texttt{TailReplaySound.lean}.
+
+\emph{Box tests.} On a box $[t_0,t_1]\times[m_0,m_1]$ take nonnegative rational enclosures
+\[
+c^+\ge e^{t_1},\qquad a^+\ge e^{-t_0(1-m_1)/m_1},\qquad b^+\ge e^{-t_0m_0/(1-m_0)}.
+\]
+Discard the box if $2c^+\le B$ or $1-b^+>a^+$. Otherwise take $0\le u^-\le Y(t_0/m_1)$ and $0\le v^-\le Y(t_0/(1-m_0))$. Write $J=[1-b^+,a^+]$ and take
+\[
+0\le A^-\le B^2\min_{x\in J}\{u^-x^2+v^-(1-x)^2\}.
+\]
+The factor $B^2$ is included before rounding the area bound down. The minimum is attained at the projection of $v^-/(u^-+v^-)$ onto $J$ when $u^-+v^->0$; if both are zero the minimum is zero. The admissible interval in the definition of $Q_B$ is contained in $J$, so $A^-\le Q_B(t,M)$ throughout the feasible part of the box. Discard it if $A^->(c^+)^2$. In the remaining case $d^+=1-A^-/(c^+)^2\in[0,1]$; it bounds $1-e^{-2t}Q_B(t,M)$ from above. For rational upper bounds $\beta^+\ge2-\sqrt3/2$ and $\gamma^+\ge\frac12\log7$, let $G=B/c^+-\beta^+$. A sufficient final test is $G\ge0$ and $\gamma^+d^+\le G^2$. The square comparison is valid because $G$ is nonnegative and contradicts the strict radius inequality in \eqref{eq:nec}. This is the normalization and test in \texttt{ArithmeticLeaf.lean}.
+
+\emph{Coverage.} The independently reconstructed Python program \texttt{certificate\_22.py} bisects the box in $t$ when $\frac45(t_1-t_0)>m_1-m_0$, and in $M$ otherwise. It processes $35{,}205$ boxes and discards all $17{,}603$ leaves: $8$ by the width or height tests, $36$ by the area test, and $17{,}559$ by the radius test. The program can export the full rational leaf trace. The separately generated Lean tree uses its own subdivision and witnesses: it splits each parent rectangle into two closed midpoint children and checks a discard at every leaf. The tree in the companion has $24{,}047$ terminal rectangles: $264$ excluded by the width or time tests, $383$ by the area test, and $23{,}400$ by the radius test. A count alone is not a certificate: \texttt{RectangleReplay.lean} proves the cover of each parent, the witnessed replay supplies the enclosures, and \texttt{Proposition15Final.lean} combines this with the domain reduction to contradict \eqref{eq:nec}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:22}]
+Propositions~\ref{prop:nec} and~\ref{prop:cert} give $H(K)\le\frac{11}{5}\cp(K)$ for all $K\in\K$. Apply Lemma~\ref{lem:red}.
+\end{proof}
+
+\newpage
+\section*{Reproducibility}
+The companion repository, \url{https://github.com/kmcooke22/Erdos-509}, contains the formal statements, exact witnesses, and replay instructions.
+The \href{https://github.com/kmcooke22/Erdos-509/blob/main/certificate_22_author.py}{author-supplied Python certificate} is provided unchanged; its header uses earlier proposition numbering. The \href{https://github.com/kmcooke22/Erdos-509/blob/main/REPLAY_EVIDENCE.md}{evidence index} separately identifies the independently replayed Python calculation, its leaf trace, and the Lean receipts.
+\begin{itemize}
+\item Theorem~\ref{thm:24}: \texttt{LemniscateTheoremOne.lean} and \texttt{LemniscateCompactTransfer.lean}.
+\item Theorem~\ref{thm:22}: \texttt{LemniscateTheoremTwo.lean}.
+\item Proposition~\ref{prop:cert}: \texttt{Proposition15Final.lean} and \texttt{Proposition15Bridge.lean}.
+\end{itemize}
+The two Lean projects record their own pinned dependencies. The companion's source and kernel receipts are distinct from a hosted verification verdict. This paper proves the bound $2.2$ and makes no claim to settle the conjectural bound $2$ or to identify an optimal parameter choice in the last-merger method.
+
+\begin{thebibliography}{Po61}
+\bibitem[Bl]{Bl} T.~F. Bloom, \emph{Erd\H{o}s Problem \#509}, \url{https://www.erdosproblems.com/509}, accessed 5 December 2026.
+\bibitem[BF]{BF} T.~Bonnesen and W.~Fenchel, \emph{Theorie der konvexen K\"orper}, Springer, Berlin, 1934. English translation: \emph{Theory of Convex Bodies}, BCS Associates, Moscow, ID, 1987.
+\bibitem[EHP]{EHP} P.~Erd\H{o}s, F.~Herzog and G.~Piranian, Metric properties of polynomials, \emph{J. Analyse Math.} \textbf{6} (1958), 125--148, \href{https://doi.org/10.1007/BF02790232}{doi:10.1007/BF02790232}.
+\bibitem[Fa]{Fa} J.~Favard, Probl\`emes d'extremums relatifs aux courbes convexes, \emph{Ann. Sci. \'Ecole Norm. Sup.} \textbf{46} (1929), 345--369, \href{https://doi.org/10.24033/asens.797}{doi:10.24033/asens.797}.
+\bibitem[Po59]{Po59} Ch.~Pommerenke, On some problems by Erd\H{o}s, Herzog and Piranian, \emph{Michigan Math. J.} \textbf{6} (1959), 221--225, \href{https://doi.org/10.1307/mmj/1028998227}{doi:10.1307/mmj/1028998227}.
+\bibitem[Po60]{Po60} Ch.~Pommerenke, Einige S\"atze \"uber die Kapazit\"at ebener Mengen, \emph{Math. Ann.} \textbf{141} (1960), 143--152, \href{https://doi.org/10.1007/BF01360168}{doi:10.1007/BF01360168}.
+\bibitem[Po61]{Po61} Ch.~Pommerenke, On metric properties of complex polynomials, \emph{Michigan Math. J.} \textbf{8} (1961), 97--115, \href{https://doi.org/10.1307/mmj/1028998561}{doi:10.1307/mmj/1028998561}.
+\bibitem[Ra]{Ra} T.~Ransford, \emph{Potential Theory in the Complex Plane}, London Math. Soc. Student Texts \textbf{28}, Cambridge University Press, 1995.
+\bibitem[UF]{UF} Ch.~Pommerenke, \emph{Univalent Functions}, with a chapter on quadratic differentials by G.~Jensen, Studia Mathematica, vol.~25, Vandenhoeck \& Ruprecht, G\"ottingen, 1975. ISBN 3-525-40133-7; \href{https://katalog.bibliothek.kit.edu/bib/575562}{catalogue record}.
+\end{thebibliography}
+
+\end{document}
