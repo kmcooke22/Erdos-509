@@ -1,0 +1,1 @@
+Certificate PASS; T upper: 875316672772849/1000000000000000 nodes: 35205 leaves: [0, 8, 36, 17559] depth: 20

@@ -1,0 +1,10 @@
+Recorded local Lean 4.33.1 axiom receipts for the checked v1 sources.
+These are archived receipts, not the result of a CertXiv-hosted replay.
+
+'Lemniscate22.theorem1a_exact_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lemniscate22.theorem1c_exact_product_lt_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lemniscate22.theorem1b_exact_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lemniscate22.proposition15_angular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lemniscate22.proposition15_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lemniscate22.theorem2a_exact_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lemniscate22.theorem2b_exact_22' depends on axioms: [propext, Classical.choice, Quot.sound]
