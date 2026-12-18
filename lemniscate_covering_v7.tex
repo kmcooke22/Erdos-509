@@ -24,7 +24,7 @@
 \DeclareMathOperator{\rad}{rad}
 \DeclareMathOperator{\artanh}{artanh}
 \newcommand{\ph}{\hat p}
-\newcommand{\EvidenceBase}{https://github.com/kmcooke22/Erdos-509/blob/10f1e1fe4f262fea17ee42c9cc069fb6bbddcc3e}
+\newcommand{\EvidenceBase}{https://github.com/kmcooke22/Erdos-509/blob/16ea96018c4fce793f09414516b8ce57e483046d}
 \newcommand{\VSevenArtifact}[2]{\href{\EvidenceBase/#1}{#2}}
 
 \title[Covering polynomial lemniscates by discs of total radius at most $2.2$]{Covering polynomial lemniscates\\ by discs of total radius at most $2.2$}
@@ -339,10 +339,10 @@ The certificate companion provides the exact rational comparison and a separate 
 
 \emph{Enclosures.} Machin's formula bounds $\pi$, and the positive $\artanh$ series with geometric tails bounds
 $\tfrac12\log7=3\artanh\!\bigl(\frac13\bigr)-\artanh\!\bigl(\frac{1}{15}\bigr)$.
-The independent Python replay uses outward rounding on the grid $10^{-15}\mathbb Z$. For Machin's formula it uses $20$ and $8$ arctangent terms at $1/5$ and $1/239$; the alternating-series brackets use the first omitted term. At $1/3$ and $1/15$ the $\artanh$ sums use $20$ and $12$ terms. For a sum of $N$ terms at $0\le x<1$, the upper remainder is $x^{2N+1}/((2N+1)(1-x^2))$. For $e^x$ with $x\ge0$, halve to $z\in[0,1/2]$, sum degrees $0$ through $18$, and bound the omitted tail by $z^{19}/(19!(1-z/20))$. Square the rounded endpoints to undo the halvings, rounding outward after each square; negative arguments use the reversed reciprocal enclosure. For the lower bound on $\sqrt3/2$, divide the integer square root of $3\cdot10^{30}$ by $2\cdot10^{15}$.
+The original trace generator, \texttt{certificate\_22.py}, uses outward rounding on the grid $10^{-15}\mathbb Z$. The separate witness auditor uses its own enclosures, as described in the verification record. For Machin's formula the generator uses $20$ and $8$ arctangent terms at $1/5$ and $1/239$; the alternating-series brackets use the first omitted term. At $1/3$ and $1/15$ the $\artanh$ sums use $20$ and $12$ terms. For a sum of $N$ terms at $0\le x<1$, the upper remainder is $x^{2N+1}/((2N+1)(1-x^2))$. For $e^x$ with $x\ge0$, halve to $z\in[0,1/2]$, sum degrees $0$ through $18$, and bound the omitted tail by $z^{19}/(19!(1-z/20))$. Square the rounded endpoints to undo the halvings, rounding outward after each square; negative arguments use the reversed reciprocal enclosure. For the lower bound on $\sqrt3/2$, divide the integer square root of $3\cdot10^{30}$ by $2\cdot10^{15}$.
 
 The lens samples are $\theta_j=j/2048\le\pi^-/2$, where $\pi^-$ is the lower bound on $\pi$. Use alternating sine brackets with $16$ terms at $2\theta_j$ and $13$ at $\theta_j$. For the normalized lens area $(2\theta_j-\sin(2\theta_j))/(\pi\sin^2\theta_j)$, use an upper sine bound in both places and the upper bound on $\pi$, round down, and replace a negative lower bound by zero. At $\theta_0=0$ use zero exactly.
-In the angular clock series use the upper ratio $\theta_j/\pi^-$; for upper ratio $r$, the tail after $14$ terms is at most $Z_{14}r^{29}/(29(1-r^2))$, with $Z_k$ as below. Sum and round up. The replay uses a deterministic lower enclosure for $Y(u)$, $u\ge0$. If $u\ge\widehat T$ (including equality), it uses the lower rounded exponential endpoint at $x=2(u-\widehat T)$, without consulting the samples. This is valid because $T^*\le\widehat T$ and the exact saturated value is $e^{2(u-T^*)}$. If $u<\widehat T$, it returns the stored lower area bound at the largest index whose rounded upper clock value is at most $u$; ties select the last such index. The upper clock array is checked to be nondecreasing, and index zero always qualifies. The replay certifies the rational upper bound
+In the angular clock series use the upper ratio $\theta_j/\pi^-$; for upper ratio $r$, the tail after $14$ terms is at most $Z_{14}r^{29}/(29(1-r^2))$, with $Z_k$ as below. Sum and round up. The generator uses a deterministic lower enclosure for $Y(u)$, $u\ge0$. If $u\ge\widehat T$ (including equality), it uses the lower rounded exponential endpoint at $x=2(u-\widehat T)$, without consulting the samples. This is valid because $T^*\le\widehat T$ and the exact saturated value is $e^{2(u-T^*)}$. If $u<\widehat T$, it returns the stored lower area bound at the largest index whose rounded upper clock value is at most $u$; ties select the last such index. The upper clock array is checked to be nondecreasing, and index zero always qualifies. The generator certifies the rational upper bound
 \[
 T^*\le\widehat T=\frac{875316672772849}{10^{15}}<0.8753167 .
 \]
@@ -357,9 +357,9 @@ Discard the box if $2c^+\le B$ or $1-b^+>a^+$. Otherwise take $0\le u^-\le Y(t_0
 \[
 0\le A^-\le B^2\min_{x\in J}\{u^-x^2+v^-(1-x)^2\}.
 \]
-The factor $B^2$ is included before rounding the area bound down. The minimum is attained at the projection of $v^-/(u^-+v^-)$ onto $J$ when $u^-+v^->0$; if both are zero the minimum is zero. The admissible interval in the definition of $Q_B$ is contained in $J$, so $A^-\le Q_B(t,M)$ throughout the feasible part of the box. Discard it if $A^->(c^+)^2$. In the remaining case $d^+=1-A^-/(c^+)^2\in[0,1]$; it bounds $1-e^{-2t}Q_B(t,M)$ from above. For rational upper bounds $\beta^+\ge2-\sqrt3/2$ and $\gamma^+\ge\frac12\log7$, let $G=B/c^+-\beta^+$. A sufficient final test is $G\ge0$ and $\gamma^+d^+\le G^2$. The square comparison is valid because $G$ is nonnegative and contradicts the strict radius inequality in \eqref{eq:nec}. This is the normalization and test in \texttt{ArithmeticLeaf.lean}. For exact reproduction of its own subdivision, the Python program uses strict comparisons in the height test $2c^+<B$ and in the final test $G>0$ and $\gamma^+d^+<G^2$. These only make its discard conditions more conservative.
+The factor $B^2$ is included before rounding the area bound down. The minimum is attained at the projection of $v^-/(u^-+v^-)$ onto $J$ when $u^-+v^->0$; if both are zero the minimum is zero. The admissible interval in the definition of $Q_B$ is contained in $J$, so $A^-\le Q_B(t,M)$ throughout the feasible part of the box. Discard it if $A^->(c^+)^2$. In the remaining case $d^+=1-A^-/(c^+)^2\in[0,1]$; it bounds $1-e^{-2t}Q_B(t,M)$ from above. For rational upper bounds $\beta^+\ge2-\sqrt3/2$ and $\gamma^+\ge\frac12\log7$, let $G=B/c^+-\beta^+$. A sufficient final test is $G\ge0$ and $\gamma^+d^+\le G^2$. The square comparison is valid because $G$ is nonnegative and contradicts the strict radius inequality in \eqref{eq:nec}. This is the normalization and test in \texttt{ArithmeticLeaf.lean}. For exact reproduction of the stored subdivision, the trace generator uses strict comparisons in the height test $2c^+<B$ and in the final test $G>0$ and $\gamma^+d^+<G^2$. These only make its discard conditions more conservative.
 
-\emph{Coverage.} The independently reconstructed Python program \texttt{certificate\_22.py} bisects the box in $t$ when $\frac45(t_1-t_0)>m_1-m_0$, and in $M$ otherwise. It processes $35{,}205$ boxes and discards all $17{,}603$ leaves: $8$ by the width or height tests, $36$ by the area test, and $17{,}559$ by the radius test. The program can export the full rational leaf trace. The companion supplies the trace and an independent verifier that rebuilds both closed children at each split and checks the rational enclosure data in each discarded rectangle. The separately generated Lean tree uses its own subdivision and witnesses: it splits each parent rectangle into two closed midpoint children and checks a discard at every leaf. The tree in the companion has $24{,}047$ terminal rectangles: $264$ excluded by the width or time tests, $383$ by the area test, and $23{,}400$ by the radius test. A count alone is not a certificate: \texttt{RectangleReplay.lean} proves the cover of each parent, the witnessed replay supplies the enclosures, and \texttt{Proposition15Final.lean} combines this with the domain reduction to contradict \eqref{eq:nec}.
+\emph{Coverage.} The Python trace generator \texttt{certificate\_22.py} bisects the box in $t$ when $\frac45(t_1-t_0)>m_1-m_0$, and in $M$ otherwise. It processes $35{,}205$ boxes and discards all $17{,}603$ leaves: $8$ by the width or height tests, $36$ by the area test, and $17{,}559$ by the radius test. The program can export the full rational leaf trace. The companion supplies the trace and an independent verifier that rebuilds both closed children at each split and checks the rational enclosure data in each discarded rectangle. The separately generated Lean tree uses its own subdivision and witnesses: it splits each parent rectangle into two closed midpoint children and checks a discard at every leaf. The tree in the companion has $24{,}047$ terminal rectangles: $264$ excluded by the width or time tests, $383$ by the area test, and $23{,}400$ by the radius test. A count alone is not a certificate: \texttt{RectangleReplay.lean} proves the cover of each parent, the witnessed replay supplies the enclosures, and \texttt{Proposition15Final.lean} combines this with the domain reduction to contradict \eqref{eq:nec}.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:22}]
@@ -367,17 +367,17 @@ Propositions~\ref{prop:nec} and~\ref{prop:cert} give $H(K)\le\frac{11}{5}\cp(K)$
 \end{proof}
 
 \section*{Reproducibility}
-The \href{https://github.com/kmcooke22/Erdos-509/tree/10f1e1fe4f262fea17ee42c9cc069fb6bbddcc3e}{public
+The \href{https://github.com/kmcooke22/Erdos-509/tree/16ea96018c4fce793f09414516b8ce57e483046d}{public
 replay source tree} contains the manuscript's proof and evidence files
 individually, without requiring an archive. Check out that revision and
 run \texttt{python3 replay.py} from the repository root. The
 \VSevenArtifact{replay.py}{entry point} runs the independent Python
 witness audit and the Lean checks; it returns success only if both
 finish. The \VSevenArtifact{REPLAY_22_SOURCE.md}{replay guide} documents
-the pinned Lean project, dependency setup, and
+the Lean project, \VSevenArtifact{lean-theorem-2/lake-manifest.json}{dependency lock}, and
 \texttt{Erdos509Replay} target. The root
 \VSevenArtifact{certxiv.json}{CertXiv configuration} identifies the separate
-hosted Python and Lean lanes. The two systems certify the same scalar
+hosted Python and Lean lanes. \texttt{TCB-0} is the requested hosted target, not an earned tier for this revision. The two systems certify the same scalar
 proposition using different subdivisions; Python success does not
 substitute for the Lean kernel.
 
