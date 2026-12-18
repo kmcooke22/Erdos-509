@@ -1,0 +1,50 @@
+[
+  {
+    "key": "theorem-1a",
+    "statement": "For a positive-degree monic polynomial, its unit lemniscate has a finite closed-disc cover at cost at most the lens product.",
+    "declaration": "Lemniscate22.theorem1a_exact_product",
+    "quote": "For every monic polynomial $P$ of positive degree, the lemniscate $\\{|P|\\le1\\}$ is covered by finitely many closed discs whose radii sum to at most $e^{T^*}$.",
+    "dependencies": []
+  },
+  {
+    "key": "theorem-1b",
+    "statement": "The infimum covering cost for a compact planar set is at most the lens product times logarithmic capacity.",
+    "declaration": "Lemniscate22.theorem1b_exact_product",
+    "quote": "Every compact $E\\subset\\C$ satisfies $H(E)\\le e^{T^*}\\cp(E)$.",
+    "dependencies": [
+      "theorem-1a"
+    ]
+  },
+  {
+    "key": "theorem-1c",
+    "statement": "The lens product is strictly less than 2.4.",
+    "declaration": "Lemniscate22.theorem1c_exact_product_lt_24",
+    "quote": "$e^{T^*}<2.4$.",
+    "dependencies": []
+  },
+  {
+    "key": "proposition-15",
+    "statement": "At B = 11/5, no admissible pair of merger height and side mass satisfies the necessary conditions.",
+    "declaration": "Lemniscate22.proposition15_verified",
+    "quote": "For $B=11/5$, no pair $(t,M)$ satisfies \\eqref{eq:nec}.",
+    "dependencies": []
+  },
+  {
+    "key": "theorem-2a",
+    "statement": "For a positive-degree monic polynomial, its unit lemniscate has a finite closed-disc cover at cost at most 2.2.",
+    "declaration": "Lemniscate22.theorem2a_exact_22",
+    "quote": "For every monic polynomial $P$ of positive degree, the lemniscate $\\{|P|\\le1\\}$ is covered by finitely many closed discs whose radii sum to at most $2.2$.",
+    "dependencies": [
+      "proposition-15"
+    ]
+  },
+  {
+    "key": "theorem-2b",
+    "statement": "The infimum covering cost for a compact planar set is at most 2.2 times logarithmic capacity.",
+    "declaration": "Lemniscate22.theorem2b_exact_22",
+    "quote": "Every compact $E\\subset\\C$ satisfies $H(E)\\le 2.2\\,\\cp(E)$.",
+    "dependencies": [
+      "theorem-2a"
+    ]
+  }
+]
