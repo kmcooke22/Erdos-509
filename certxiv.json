@@ -1,4 +1,4 @@
 {
-  "checks": [{"run": "verify.py", "timeout_seconds": 180}],
+  "checks": [{"run": "audit_witnesses.py", "timeout_seconds": 180}],
   "lean": ["lean-theorem-2"]
 }
